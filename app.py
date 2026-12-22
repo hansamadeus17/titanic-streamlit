@@ -138,6 +138,10 @@ if not MODEL_FILE.exists():
 
 @st.cache_resource
 def load_model():
+    import runpy
+    (HERE / "data").mkdir(exist_ok=True)
+    df.to_csv(HERE / "data" / "titanic_train.csv", index=False)
+    runpy.run_path(str(HERE / "scripts" / "train_model.py"))
     return joblib.load(MODEL_FILE)
 
 
