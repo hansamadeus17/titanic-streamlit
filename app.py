@@ -32,7 +32,8 @@ HERE = Path(__file__).parent
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(HERE / "data" / "titanic_train.csv")
+    path = next(HERE.rglob("*titanic*.csv"))
+    return pd.read_csv(path)
 
 
 df = load_data()
