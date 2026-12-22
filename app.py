@@ -32,8 +32,8 @@ HERE = Path(__file__).parent
 
 @st.cache_data
 def load_data():
-    path = next(HERE.rglob("*titanic*.csv"))
-    return pd.read_csv(path)
+    url = "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+    return pd.read_csv(url)
 
 
 df = load_data()
